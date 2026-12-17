@@ -8,7 +8,7 @@
     "build": "run-p esbuild:prod sass-build",
     "esbuild": "node esbuild.config.mjs",
     "esbuild:prod": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
-    "sass-build": "sass --no-source-map *.scss styles.css",
+    "sass-build": "sass --no-source-map --load-path=node_modules --quiet-deps *.scss styles.css",
     "test": "vitest run",
     "version": "node version-bump.mjs && git add manifest.json versions.json"
   },
